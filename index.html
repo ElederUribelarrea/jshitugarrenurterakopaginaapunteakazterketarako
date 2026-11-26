@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Referencia JavaScript</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased flex flex-col md:flex-row min-h-screen">
+
+    <!-- Navegación Lateral -->
+    <aside class="w-full md:w-72 bg-slate-800 border-b md:border-b-0 md:border-r border-slate-700 p-5 flex-shrink-0 md:h-screen md:sticky md:top-0 overflow-y-auto">
+        <h1 class="text-xl font-bold text-sky-400 mb-6 flex items-center gap-2">
+            <i class="fa-brands fa-js text-yellow-400 text-2xl"></i> JavaScript Ref
+        </h1>
+        <nav class="space-y-1 text-sm font-medium text-slate-300">
+            <a href="#set" class="block px-3 py-2 rounded-lg hover:bg-slate-700 hover:text-white transition">1. Set</a>
+            <a href="#spread" class="block px-3 py-2 rounded-lg hover:bg-slate-700 hover:text-white transition">2. Operador (...)</a>
+            <a href="#reduce" class="block px-3 py-2 rounded-lg hover:bg-slate-700 hover:text-white transition">3. .reduce()</a>
+            <a href="#filter" class="block px-3 py-2 rounded-lg hover:bg-slate-700 hover:text-white transition">4. .filter()</a>
+            <a href="#map" class="block px-3 py-2 rounded-lg hover:bg-slate-700 hover:text-white transition">5. .map()</a>
+            <a href="#map-set" class="block px-3 py-2 rounded-lg hover:bg-slate-700 hover:text-white transition">6. Map.set()</a>
+            <a href="#foreach" class="block px-3 py-2 rounded-lg hover:bg-slate-700 hover:text-white transition">7. .forEach()</a>
+            <a href="#date" class="block px-3 py-2 rounded-lg hover:bg-slate-700 hover:text-white transition">8. new Date()</a>
+            <a href="#setinterval" class="block px-3 py-2 rounded-lg hover:bg-slate-700 hover:text-white transition">9. setInterval()</a>
+            <a href="#html-dom" class="block px-3 py-2 rounded-lg hover:bg-slate-700 hover:text-white transition">10. HTML desde JS</a>
+            <a href="#fetch" class="block px-3 py-2 rounded-lg hover:bg-slate-700 hover:text-white transition">11. API Fetch</a>
+        </nav>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="flex-1 p-6 md:p-10 max-w-5xl mx-auto space-y-12">
+
+        <header class="border-b border-slate-700 pb-6">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-white mb-2">Apuntes y Referencia de JavaScript</h1>
+            <p class="text-slate-400">Explicaciones teóricas y ejemplos prácticos paso a paso.</p>
+        </header>
+
+        <!-- 1. SET -->
+        <section id="set" class="bg-slate-800/60 rounded-xl p-6 border border-slate-700/80 shadow-lg">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="bg-sky-500/20 text-sky-400 font-bold px-3 py-1 rounded-md text-sm">01</span>
+                <h2 class="text-2xl font-bold text-white">Set</h2>
+            </div>
+            <p class="text-slate-300 mb-4 leading-relaxed">
+                Un <code class="bg-slate-700 text-sky-300 px-1.5 py-0.5 rounded">Set</code> es una colección de valores únicos de cualquier tipo. No permite elementos duplicados. Si intentas añadir un valor ya existente, simplemente se ignora.
+            </p>
+            <div class="bg-slate-950 rounded-lg p-4 font-mono text-sm overflow-x-auto text-emerald-400 border border-slate-800">
+<pre><code>const numeros = new Set();
+numeros.add(1);
+numeros.add(2);
+numeros.add(1); // Se ignora
+
+console.log(numeros); // Set(2) { 1, 2 }</code></pre>
+            </div>
+        </section>
+
+        <!-- 2. SPREAD OPERATOR -->
+        <section id="spread" class="bg-slate-800/60 rounded-xl p-6 border border-slate-700/80 shadow-lg">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="bg-sky-500/20 text-sky-400 font-bold px-3 py-1 rounded-md text-sm">02</span>
+                <h2 class="text-2xl font-bold text-white">Operador de tres puntos (...)</h2>
+            </div>
+            <p class="text-slate-300 mb-4 leading-relaxed">
+                El operador de propagación (<code class="bg-slate-700 text-sky-300 px-1.5 py-0.5 rounded">...</code>) "desempaqueta" o expande elementos de una estructura iterable (como un <code class="text-sky-300">Set</code> o un <code class="text-sky-300">Array</code>) en elementos individuales.
+            </p>
+            <div class="bg-slate-950 rounded-lg p-4 font-mono text-sm overflow-x-auto text-emerald-400 border border-slate-800">
+<pre><code>// Convertir un Set a un Array usando el operador spread:
+const aukeratutakoIdArray = [...saskiaSet];</code></pre>
+            </div>
+        </section>
+
+        <!-- 3. REDUCE -->
+        <section id="reduce" class="bg-slate-800/60 rounded-xl p-6 border border-slate-700/80 shadow-lg">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="bg-sky-500/20 text-sky-400 font-bold px-3 py-1 rounded-md text-sm">03</span>
+                <h2 class="text-2xl font-bold text-white">.reduce()</h2>
+            </div>
+            <p class="text-slate-300 mb-4 leading-relaxed">
+                Ejecuta una función reductora sobre cada elemento de un array, devolviendo como resultado un <strong>único valor</strong> (acumulado).
+            </p>
+            
+            <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-2">Estructura general:</h3>
+            <div class="bg-slate-950 rounded-lg p-4 font-mono text-sm overflow-x-auto text-emerald-400 border border-slate-800 mb-4">
+<pre><code>const resultado = array.reduce((acumulador, elementoActual) => {
+  return nuevoValor;
+}, valorInicial);</code></pre>
+            </div>
+
+            <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-2">Ejemplo práctico:</h3>
+            <div class="bg-slate-950 rounded-lg p-4 font-mono text-sm overflow-x-auto text-emerald-400 border border-slate-800">
+<pre><code>const kostuTotala = aukeratutakoIdArray.reduce((diruKopurua, id) => {
+    const liburua = liburuaMap.get(id);
+    return diruKopurua + (liburua ? liburua.prezioa : 0);
+}, 0);</code></pre>
+            </div>
+        </section>
+
+        <!-- 4. FILTER -->
+        <section id="filter" class="bg-slate-800/60 rounded-xl p-6 border border-slate-700/80 shadow-lg">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="bg-sky-500/20 text-sky-400 font-bold px-3 py-1 rounded-md text-sm">04</span>
+                <h2 class="text-2xl font-bold text-white">.filter()</h2>
+            </div>
+            <p class="text-slate-300 mb-4 leading-relaxed">
+                Crea un <strong>nuevo array</strong> con todos los elementos que cumplan la condición implementada por la función dada.
+            </p>
+            
+            <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-2">Estructura general:</h3>
+            <div class="bg-slate-950 rounded-lg p-4 font-mono text-sm overflow-x-auto text-emerald-400 border border-slate-800 mb-4">
+<pre><code>const nuevoArray = array.filter((elemento) => {
+  return condicion; // Devuelve true para conservarlo, false para descartarlo
+});</code></pre>
+            </div>
+
+            <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-2">Ejemplo práctico:</h3>
+            <div class="bg-slate-950 rounded-lg p-4 font-mono text-sm overflow-x-auto text-emerald-400 border border-slate-800">
+<pre><code>const numeros = [5, 12, 8, 130, 44];
+// Queremos solo los números mayores que 10
+const mayoresQueDiez = numeros.filter(num => num > 10);
+console.log(mayoresQueDiez); 
+// Resultado: [12, 130, 44]</code></pre>
+            </div>
+        </section>
+
+        <!-- 5. MAP -->
+        <section id="map" class="bg-slate-800/60 rounded-xl p-6 border border-slate-700/80 shadow-lg">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="bg-sky-500/20 text-sky-400 font-bold px-3 py-1 rounded-md text-sm">05</span>
+                <h2 class="text-2xl font-bold text-white">.map()</h2>
+            </div>
+            <p class="text-slate-300 mb-4 leading-relaxed">
+                Crea un nuevo array con los resultados de la llamada a la función indicada aplicable a cada uno de sus elementos. Mantiene la misma longitud que el array original.
+            </p>
+            
+            <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-2">Estructura general:</h3>
+            <div class="bg-slate-950 rounded-lg p-4 font-mono text-sm overflow-x-auto text-emerald-400 border border-slate-800 mb-4">
+<pre><code>const nuevoArray = array.map((elemento) => {
+  return elementoTransformado;
+});</code></pre>
+            </div>
+
+            <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-2">Ejemplo 1 (Transformación directa):</h3>
+            <div class="bg-slate-950 rounded-lg p-4 font-mono text-sm overflow-x-auto text-emerald-400 border border-slate-800 mb-4">
+<pre><code>const numeros = [1, 2, 3, 4];
+// Multiplicar cada número por 2
+const dobles = numeros.map(num => num * 2);
+console.log(dobles); 
+// Resultado: [2, 4, 6, 8]</code></pre>
+            </div>
+
+            <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-2">Ejemplo 2 (Renderizar tarjetas HTML):</h3>
+            <div class="bg-slate-950 rounded-lg p-4 font-mono text-sm overflow-x-auto text-emerald-400 border border-slate-800">
+<pre><code>function bistaratuLiburuak(zerrenda) {
+    const txartelakHTML = zerrenda.map(liburua => {
+        return `
+            &lt;div class="col-md-4"&gt;
+                &lt;div class="card h-100 shadow-sm"&gt;
+                    &lt;div class="card-body"&gt;
+                        &lt;h5 class="card-title text-primary"&gt;${liburua.izenburua}&lt;/h5&gt;
+                        &lt;h6 class="card-subtitle mb-2 text-muted"&gt;Kategoria: ${liburua.kategoria}&lt;/h6&gt;
+                        &lt;p class="card-text fs-5 fw-bold"&gt;${liburua.prezioa} €&lt;/p&gt;
+                        &lt;div class="form-check"&gt;
+                            &lt;input class="form-check-input" type="checkbox" id="check-${liburua.id}" value="${liburua.id}" onchange="klikatutaDago(this, ${liburua.id})"&gt;
+                            &lt;label class="form-check-label fw-bold" for="check-${liburua.id}"&gt;
+                                Erosi
+                            &lt;/label&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        `;
+    }).join('');
+}</code></pre>
+            </div>
+        </section>
+
+        <!-- 6. MAP.SET -->
+        <section id="map-set" class="bg-slate-800/60 rounded-xl p-6 border border-slate-700/80 shadow-lg">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="bg-sky-500/20 text-sky-400 font-bold px-3 py-1 rounded-md text-sm">06</span>
+                <h2 class="text-2xl font-bold text-white">Map.prototype.set()</h2>
+            </div>
+            <p class="text-slate-300 mb-4 leading-relaxed">
+                El método <code class="bg-slate-700 text-sky-300 px-1.5 py-0.5 rounded">.set(clave, valor)</code> guarda o actualiza un elemento en un objeto de tipo <code class="text-sky-300">Map</code> mediante un par de clave y valor.
+            </p>
+            <div class="bg-slate-950 rounded-lg p-4 font-mono text-sm overflow-x-auto text-emerald-400 border border-slate-800">
+<pre><code>const liburuaMap = new Map();
+liburuak.forEach(liburua => {
+  liburuaMap.set(liburua.id, liburua);
+});</code></pre>
+            </div>
+        </section>
+
+        <!-- 7. FOREACH -->
+        <section id="foreach" class="bg-slate-800/60 rounded-xl p-6 border border-slate-700/80 shadow-lg">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="bg-sky-500/20 text-sky-400 font-bold px-3 py-1 rounded-md text-sm">07</span>
+                <h2 class="text-2xl font-bold text-white">.forEach()</h2>
+            </div>
+            <p class="text-slate-300 mb-4 leading-relaxed">
+                Ejecuta la función indicada una vez por cada elemento del array. No devuelve ningún valor nuevo (devuelve <code class="text-slate-400">undefined</code>).
+            </p>
+
+            <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-2">Estructura general:</h3>
+            <div class="bg-slate-950 rounded-lg p-4 font-mono text-sm overflow-x-auto text-emerald-400 border border-slate-800 mb-4">
+<pre><code>array.forEach((elemento, indice) => {
+  // Código a ejecutar para cada elemento
+});</code></pre>
+            </div>
+
+            <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-2">Ejemplo práctico:</h3>
+            <div class="bg-slate-950 rounded-lg p-4 font-mono text-sm overflow-x-auto text-emerald-400 border border-slate-800">
+<pre><code>const liburuaMap = new Map();
+liburuak.forEach(liburua => {
+    liburuaMap.set(liburua.id, liburua);
+});</code></pre>
+            </div>
+        </section>
+
+        <!-- 8. NEW DATE -->
+        <section id="date" class="bg-slate-800/60 rounded-xl p-6 border border-slate-700/80 shadow-lg">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="bg-sky-500/20 text-sky-400 font-bold px-3 py-1 rounded-md text-sm">08</span>
+                <h2 class="text-2xl font-bold text-white">new Date()</h2>
+            </div>
+            <p class="text-slate-300 mb-4 leading-relaxed">
+                Crea un objeto con la fecha y hora actual. Se combinan métodos como <code class="text-sky-300">getFullYear()</code>, <code class="text-sky-300">getMonth()</code>, etc., junto a <code class="text-sky-300">.padStart()</code> para dar un formato adecuado (ej. de un solo dígito `5` a dos dígitos `'05'`).
+            </p>
+            <div class="bg-slate-950 rounded-lg p-4 font-mono text-sm overflow-x-auto text-emerald-400 border border-slate-800">
+<pre><code>const orain = new Date();
+
+const urtea = orain.getFullYear();
+const hilea = String(orain.getMonth() + 1).padStart(2, '0');
+const eguna = String(orain.getDate()).padStart(2, '0');
+
+const ordua = String(orain.getHours()).padStart(2,'0');
+const minutua = String(orain.getMinutes()).padStart(2,'0');
+const segundua = String(orain.getSeconds()).padStart(2,'0');</code></pre>
+            </div>
+        </section>
+
+        <!-- 9. SETINTERVAL -->
+        <section id="setinterval" class="bg-slate-800/60 rounded-xl p-6 border border-slate-700/80 shadow-lg">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="bg-sky-500/20 text-sky-400 font-bold px-3 py-1 rounded-md text-sm">09</span>
+                <h2 class="text-2xl font-bold text-white">setInterval()</h2>
+            </div>
+            <p class="text-slate-300 mb-4 leading-relaxed">
+                Ejecuta repetidamente una función específica en intervalos de tiempo dados en milisegundos (1000ms = 1 segundo).
+            </p>
+            <div class="bg-slate-950 rounded-lg p-4 font-mono text-sm overflow-x-auto text-emerald-400 border border-slate-800">
+<pre><code>eguneratuOrdua();
+setInterval(eguneratuOrdua, 1000);</code></pre>
+            </div>
+        </section>
+
+        <!-- 10. HTML FROM JS -->
+        <section id="html-dom" class="bg-slate-800/60 rounded-xl p-6 border border-slate-700/80 shadow-lg">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="bg-sky-500/20 text-sky-400 font-bold px-3 py-1 rounded-md text-sm">10</span>
+                <h2 class="text-2xl font-bold text-white">Manipulación del DOM (HTML desde JS)</h2>
+            </div>
+            <p class="text-slate-300 mb-4 leading-relaxed">
+                Permite seleccionar elementos, leer datos de entradas (<code class="text-sky-300">.value</code>), modificar texto plano (<code class="text-sky-300">.textContent</code>), crear elementos en memoria (<code class="text-sky-300">document.createElement</code>) e inyectar marcado HTML (<code class="text-sky-300">.innerHTML</code>).
+            </p>
+            <div class="bg-slate-950 rounded-lg p-4 font-mono text-sm overflow-x-auto text-emerald-400 border border-slate-800">
+<pre><code>const orduaEmateko = document.getElementById('ordua');
+const orduaEmateko = document.getElementById('ordua').value;
+orduaEmateko.textContent = `${urtea}-${hilea}-${eguna} ${ordua}:${minutua}:${segundua}`;
+
+const aukera = document.createElement('option');
+aukera.value = kategoria;
+aukera.textContent = kategoria;
+kategoriaSelect.appendChild(aukera);
+
+liburuTxartela.innerHTML = txartelakHTML;</code></pre>
+            </div>
+        </section>
+
+        <!-- 11. API FETCH -->
+        <section id="fetch" class="bg-slate-800/60 rounded-xl p-6 border border-slate-700/80 shadow-lg">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="bg-sky-500/20 text-sky-400 font-bold px-3 py-1 rounded-md text-sm">11</span>
+                <h2 class="text-2xl font-bold text-white">Peticiones Asíncronas (API Fetch)</h2>
+            </div>
+            <p class="text-slate-300 mb-4 leading-relaxed">
+                Realiza solicitudes HTTP asíncronas para obtener recursos externos. Emplea promesas gestionadas mediante <code class="text-sky-300">.then()</code> para la respuesta exitosa y <code class="text-sky-300">.catch()</code> para la captura de errores.
+            </p>
+            <div class="bg-slate-950 rounded-lg p-4 font-mono text-sm overflow-x-auto text-emerald-400 border border-slate-800">
+<pre><code>const url = "https://pokeapi.co/api/v2/pokemon/";
+
+async function pokeFind(zenbakia){
+    
+    fetch(`${url}/${zenbakia}/`)
+        .then(response => {
+            if (response.ok) {
+                return response.json();
+            } else {
+                throw new Error('Error HTTP: ', response.status);
+            }
+        })
+        .then(data => {
+            console.log(data);
+            emaitzaErakutsi(data);
+        })
+        .catch(error => {
+            console.log('Errorea: ', error)
+        })
+        
+}</code></pre>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
